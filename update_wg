@@ -37,7 +37,8 @@ fi
 
 # Update /etc/wireguard.conf
 if [ -f "$WG_CONFIG_ORIG" ]; then
-    sed -i -E "s|^(Endpoint[ \t]*=[ \t]*)[0-9a-fA-F:.]+(:[0-9]+)$|\1$RESOLVED_IP\2|" "$WG_CONFIG_ORIG"
+    # Update Endpoint — accept either IP or *
+    sed -i -E "s|^(Endpoint[ \t]*=[ \t]*)[^:]+(:[0-9]+)$|\1$RESOLVED_IP\2|" "$WG_CONFIG_ORIG"
     sed -i -E "s|^(PrivateKey[ \t]*=[ \t]*).*$|\1$PrivateKey|" "$WG_CONFIG_ORIG"
     sed -i -E "s|^(PublicKey[ \t]*=[ \t]*).*$|\1$PublicKey|" "$WG_CONFIG_ORIG"
     sed -i -E "s|^(PresharedKey[ \t]*=[ \t]*).*$|\1$PresharedKey|" "$WG_CONFIG_ORIG"
